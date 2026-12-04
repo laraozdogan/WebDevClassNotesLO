@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Character Lookup</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <header class="masthead">
+      <h1>Character Lookup</h1>
+      <p class="sub">Data from the Rick and Morty API</p>
+    </header>
+
+    <main>
+      <!-- Part two of the class uses this. Leave it alone until then. -->
+      <form class="search" id="search-form">
+        <label for="query">Search by name</label>
+        <input id="query" type="text" placeholder="morty" autocomplete="off" />
+        <button type="submit">Search</button>
+      </form>
+
+      <!-- One element for each of the three things a request can be doing.
+           Only one of them should ever be visible at a time. -->
+      <p class="note is-hidden" id="loading">Loading...</p>
+      <p class="note error is-hidden" id="error"></p>
+
+      <!-- Part one: one character goes in here. -->
+      <article class="card is-hidden" id="card">
+        <img class="avatar" id="avatar" alt="" />
+        <div class="card-body">
+          <h2 id="name"></h2>
+          <p class="status" id="status"></p>
+          <p class="meta" id="meta"></p>
+          <p class="meta" id="origin"></p>
+        </div>
+      </article>
+
+      <!-- Part two: many characters go in here. -->
+      <p class="count is-hidden" id="count"></p>
+      <div class="grid" id="results"></div>
+    </main>
+
+    <script>
+      // Everything today goes here. Console open, and keep it open.
+      // One place that knows the address
+      // everything else builds on this string. If the API ever moves, you only hae to change one line of code
+      const BASE = 'https://rickandmortyapi.com/api/character/';
+
+      // global variables starting html elements
+      const loadingEl = document.querySelector('#loading')
+      const errorEl = document.querySelector('#error')
+      const cardEl = document.querySelector('#card')
+      const countEl = document.querySelector('#count')
+      const resultsEl = document.querySelector('#results')
+
+      // the three possible states
+      // a request is either happening or it failed, or it worked
+      // One function that makes sure exactly one of those is on the screen
+      // so we can never show a spinner and an error at the same time
+
+      function showLoading(){
+        loadingEl.classList.remove('is-hidden')
+        errorEl.classList.add('is-hidden')
+        cardEl.classList.add('is-hidden')
+        countEl.classList.add('is-hidden')
+        resultsEl.innerHTML = ''
+      }
+
+      function showErrorMessage(message){
+         loadingEl.classList.remove('is-hidden')
+        errorEl.classList.remove('is-hidden')
+        errorEl.textContent = message
+        cardEl.classList.add('is-hidden')
+        countEl.classList.add('is-hidden')
+        resultsEl.innerHTML = message
+      }
+
+      /* 
+      fetch throws a type error when it could not reach the server at all:
+      no wifi, server down, address wrong. the message is failed to fetch
+      which is useless to a human, so we translate it
+      anything else is an error we threw ourselves and ours already say something worth reading
+
+
+      */
+
+      function friendly(error){
+        if (error.name === 'TypeError'){
+          return "Could not reach the server. Check your connection and try again!"
+        }
+        return error.message
+      }
+
+      function clearNotes(){
+        loadingEl.classList.add('is-hidden')
+        errorEl.classList.add('is-hidden')
+      }
+
+// Part one: one character
+// our first async function:
+      function getCharacter(id){
+        // await is like sayign dear JS, chill out here and
+        // don't continue with more code until we have a response
+        const response = await fetch('${BASE}${id}')
+        // a fetch does Not throw an 484. It throws when it could not reach the server at al
+        // A reply saying 'no such character' is still a reply so we have to check ourselves
+        if (!response.ok){
+          throw new Error('No character with ${id} (status ${response.status})')
+        }
+        
+       return await response
+      }
+
+// render that character data
+function renderCharacter(character){}
+     clearNotes()
+     cardEl.classList.remove('is-hidden')
+
+     document.querySelector('#avatar').src = character.image
+     document.querySelector('#avatar').alt = character.name
+     document.querySelector('#name').textContent = character.name
+     document.querySelector('#meta').textContent = '${character.species} - ${character.gender }'
+     //origin is an object inside of the chracter object
+     document.querySelector('#origin').textContent = 'From ${character.origin.name}'
+
+     const statusEl = document.querySelector('#status')
+     statusEl.className = 'status ${character.status.toLowerCase()}'
+     statusEl.textContent = character.status
+
+async function showCharacter(id){
+  showLoading()
+  try {
+    const character = await getCharacter(id)
+    renderCharacter(character)
+  } catch (error){
+    console.error(error)
+    showErrorMessage(friendly(error))
+  }
+}
+
+showCharacter(1)
+
+//part two: search
+
+async function searchCharacters(name){
+  const response = await fetch('')
+  '${BASE}?name=${encodeURIComponent(name)}'
+}
+
+if (response.status === 404) {
+return []
+
+}
+
+    </script>
+  </body>
+</html>

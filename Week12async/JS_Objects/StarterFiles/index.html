@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Halal Cart Generator</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <article class="ticket">
+      <header class="poster">
+        <p class="presents" id="presents"></p>
+        <h1 class="billing" id="billing"></h1>
+        <p class="where-when" id="where-when"></p>
+      </header>
+
+
+    <img id="pics" alt="halal food pics" />
+
+
+      <p class="status" id="status"></p>
+
+       <section class="order">
+      <h2>Your order</h2>
+
+      <p class="line" id="price-line"></p>
+      <p class="line" id="fee-line"></p>
+      <p class="line discount" id="discount-line"></p>
+
+      <p class="total">
+        <span>Total</span>
+        <strong id="total"></strong>
+      </p>
+
+      <p class="fine-print" id="fine-print"></p>
+    </section>
+
+    <section class="controls">
+      <div class="qty">
+        <span class="qty-label">Plates</span>
+        <button id="minus" type="button" aria-label="One fewer plate">−</button>
+        <span class="count" id="count"></span>
+        <button id="plus" type="button" aria-label="One more plate">+</button>
+      </div>
+
+      <div class="promo">
+        <label for="budget">Your budget ($)</label>
+        <input id="budget" type="number" value="20" />
+      </div>
+
+      <button class="roll" id="roll" type="button">New order</button>
+      <button class="roll" id="clear" type="button">Clear saved order</button>
+    </section>
+
+    <section class="order">
+      <h2>Order details</h2>
+      <div id="details"></div>
+    </section>
+
+      <section class="lineup-wrap">
+        <h2>Your Halal Cart Meal!</h2>
+        <ul class="lineup" id="lineup"></ul>
+        <p class="tagline" id="tagline"></p>
+      </section>
+    </article>
+
+    <script>
+      /* PART B QUESTION
+         When I reload and the saved show comes back, what happened to the
+         method in Part A? 
+         I tested it and the method went away leaving a blank page and error.
+         The reason is that the json doesnt include functions so the render breaks when it gets to the waiting time function.
+         To fix it I would have to use its name to find the order in the array which still has the method.*/
+
+      /* =========================================================
+         1. arrays
+         ========================================================= */
+      const orders = [
+        {
+          name: 'chicken over rice',
+          cart: 'Palladium',
+          sauce: 'white and hot sauce',
+          platePrice: 8.5,
+          lineLength: 3,
+          tipRate: 0.1,
+          isVegetarian: false,
+          tagline: 'Best Halal in town',
+          accent: '#e0504f',
+          image: 'img/one.jpg',
+          plate: ['chicken', 'rice', 'white and hot sauce', 'lettuce'],
+
+          waitMinutes(isBigOrder) {
+            return this.lineLength * 2 + (isBigOrder ? 2 : 0)
+          },
+        },
+        {
+          name: 'lamb over rice',
+          cart: 'Bobst',
+          sauce: 'white sauce',
+          platePrice: 9.5,
+          lineLength: 5,
+          tipRate: 0.05,
+          isVegetarian: false,
+          tagline: 'Lowest prices in New York City',
+          accent: '#2f6f4e',
+          image: 'img/two.jpg',
+          plate: ['lamb', 'rice', 'white sauce', 'tomato'],
+
+          waitMinutes(isBigOrder) {
+            return this.lineLength * 2 + (isBigOrder ? 2 : 0)
+          },
+        },
+        {
+          name: 'combo over rice',
+          cart: 'Union Square Target',
+          sauce: 'white and hot sauce',
+          platePrice: 9,
+          lineLength: 0,
+          tipRate: 0,
+          isVegetarian: false,
+          tagline: 'Open 24 hrs',
+          accent: '#3b4c9c',
+          image: 'img/three.jpg',
+          plate: ['combo', 'rice', 'white and hot sauce', 'pickles'],
+
+          waitMinutes(isBigOrder) {
+            return this.lineLength * 2 + (isBigOrder ? 2 : 0)
+          },
+        },
+        {
+          name: 'beef over rice',
+          cart: 'Washington Sqare Park',
+          sauce: 'white sauce',
+          platePrice: 8,
+          lineLength: 2,
+          tipRate: 0.08,
+          isVegetarian: false,
+          tagline: 'Cash only',
+          accent: '#b4622a',
+          image: 'img/four.jpg',
+          plate: ['beef', 'rice', 'white sauce', 'onions'],
+
+          waitMinutes(isBigOrder) {
+            return this.lineLength * 2 + (isBigOrder ? 2 : 0)
+          },
+        },
+        {
+          name: 'falafel over rice',
+          cart: 'Palladium',
+          sauce: 'hot sauce',
+          platePrice: 7.5,
+          lineLength: 6,
+          tipRate: 0.1,
+          isVegetarian: true,
+          tagline: 'Best Halal in town',
+          accent: '#6b3f7a',
+          image: 'img/one.jpg',
+          plate: ['falafel', 'rice', 'hot sauce', 'lettuce'],
+
+          waitMinutes(isBigOrder) {
+            return this.lineLength * 2 + (isBigOrder ? 2 : 0)
+          },
+        },
+      ]
+
+      /* =========================================================
+         2. picking at random
+         ========================================================= */
+
+      function pickRandom(list) {
+        const index = Math.floor(Math.random() * list.length)
+        return list[index]
+      }
+
+      function randomBetween(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min
+      }
+
+      /* =========================================================
+         3. diff meal every reload 
+         ========================================================= */
+
+      // states 
+      let order
+      let people
+      let budget = 20
+
+      const taxRate = 0.08875
+      const MIN_PLATES = 1
+      const MAX_PLATES = 4
+
+      //func
+
+      function rollNewOrder() {
+        order = pickRandom(orders)
+        people = randomBetween(1, 4)
+      }
+
+      function render() {
+        /* =========================================================
+           4. math and rules
+           ========================================================= */
+
+        const subtotal = order.platePrice * people
+        const tax = subtotal * taxRate
+        const tip = subtotal * order.tipRate
+        const total = subtotal + tax + tip
+        const perPerson = total / people
+
+        const isBigOrder = people > 2
+        const isOverBudget = total > budget
+
+        const waitMinutes = order.waitMinutes(isBigOrder)
+        const isLongWait = waitMinutes > 7
+
+        /* =========================================================
+           5. status messages 
+           ========================================================= */
+
+        let status
+        if (waitMinutes === 0) {
+          status = 'your food is ready!'
+        } else if (isLongWait) {
+          status = `long wait, your food is up in ${waitMinutes} minutes`
+        } else {
+          status = `short wait, your food is up in ${waitMinutes} minutes`
+        }
+
+        const plateWord = people === 1 ? 'plate' : 'plates'
+        const budgetNote = isOverBudget ? `total is over your $${budget} budget` : `total is under your $${budget} budget`
+        const orderSentence = `${people} ${plateWord} of ${order.name} with ${order.sauce}`
+
+        /* =========================================================
+           6. looping over the plates
+           ========================================================= */
+
+        let plateHTML = ''
+
+        for (let i = 0; i < order.plate.length; i++) {
+          const stripe = i % 2 === 0 ? 'stripe' : ''
+          plateHTML += `<li class="${stripe}"><span class="time">#${i + 1}</span>${order.plate[i]}</li>`
+        }
+
+        let detailsHTML = ''
+        const keys = Object.keys(order)
+
+        for (let i = 0; i < keys.length; i++) {
+          const key = keys[i]
+          const value = order[key]
+
+          if (typeof value !== 'function' && typeof value !== 'object') {
+            detailsHTML += `<p class="line"><span>${key}</span><span>${value}</span></p>`
+          }
+        }
+
+        /* =========================================================
+           7. on the page
+           ========================================================= */
+
+        document.querySelector('#presents').textContent = `${order.cart} halal cart`
+        document.querySelector('#billing').textContent = order.name
+        document.querySelector('#where-when').textContent = orderSentence
+        document.querySelector('#status').textContent = status
+        document.querySelector('#price-line').textContent = `${people} × $${order.platePrice.toFixed(2)}  —  $${subtotal.toFixed(2)}`
+        document.querySelector('#fee-line').textContent = `Tax  —  $${tax.toFixed(2)}`
+        document.querySelector('#discount-line').textContent = order.tipRate === 0 ? '' : `Tip (${Math.round(order.tipRate * 100)}%)  —  $${tip.toFixed(2)}`
+        document.querySelector('#total').textContent = `$${total.toFixed(2)}`
+        document.querySelector('#fine-print').textContent = `$${perPerson.toFixed(2)} per person · ${budgetNote}`
+        document.querySelector('#count').textContent = people
+        document.querySelector('#tagline').textContent = order.tagline
+
+        document.querySelector('#lineup').innerHTML = plateHTML
+        document.querySelector('#details').innerHTML = detailsHTML
+        document.querySelector('#pics').src = order.image
+
+        /* =========================================================
+           8. random color scheme
+           ========================================================= */
+
+        document.body.style.setProperty('--accent', order.accent)
+
+        document.querySelector('#minus').disabled = people === MIN_PLATES
+        document.querySelector('#plus').disabled = people === MAX_PLATES
+      }
+
+      /* =========================================================
+         9. saving and loading
+         ========================================================= */
+
+      function saveOrder() {
+        localStorage.setItem('halalOrder', JSON.stringify(order))
+      }
+
+      function loadOrder() {
+        const raw = localStorage.getItem('halalOrder')
+
+        if (raw) {
+          const saved = JSON.parse(raw)
+
+          for (let i = 0; i < orders.length; i++) {
+            if (orders[i].name === saved.name) {
+              order = orders[i]
+            }
+          }
+        }
+      }
+
+      function handlePlus() {
+        if (people < MAX_PLATES) {
+          people = people + 1
+          render()
+        }
+      }
+
+      function handleMinus() {
+        if (people > MIN_PLATES) {
+          people = people - 1
+          render()
+        }
+      }
+
+      function handleBudget(event) {
+        budget = Number(event.target.value)
+        render()
+      }
+
+      function handleRoll() {
+        rollNewOrder()
+        saveOrder()
+        render()
+      }
+
+      function handleClear() {
+        localStorage.removeItem('halalOrder')
+        rollNewOrder()
+        render()
+      }
+
+      document.querySelector('#plus').addEventListener('click', handlePlus)
+      document.querySelector('#minus').addEventListener('click', handleMinus)
+      document.querySelector('#budget').addEventListener('input', handleBudget)
+      document.querySelector('#roll').addEventListener('click', handleRoll)
+      document.querySelector('#clear').addEventListener('click', handleClear)
+
+      rollNewOrder()
+      loadOrder()
+      saveOrder()
+      render()
+
+    </script>
+  </body>
+</html>
