@@ -17,7 +17,7 @@
 
 the site has three pages: HOME (hero, intro, a moving panel of favorite works), ABOUT (bio, photo, contact form), and WORKS (a gallery of all my art with a filter).
 
-*What I added since the midterm + thoughts behind it:*
+*What I added since the midterm, thoughts behind it, order of events:*
 
 - **bootstrap, restyled:** Firstly, I added a sticky nav, the grid for the gallery (compared to the original bento) with bootstrap, and a pop up box for each work. I restyled and customized it so colors and fonts would match my aesthetic. I chose the sticky nav because I wanted my site to be as easy and quick to navigate as possible no matter how far down you are on the site. I love convenience. I switched from the bento to the squares because it was easier to add and take works from, and also (I feel) encourages the user to click to see and learn more via the popup boxes I also added.
 
@@ -73,7 +73,7 @@ there is only one modal on the page, and it starts empty like a photo frame with
 ----------------------------------------------------------------------------------------------------
 
 ## WHAT I LEARNED:
-- I learned how bootstrap's grids, modals, and how `data-bs-` attributes work, and how to override its styles with my own to show my aesthetic/design.
+- I learned how bootstrap's grids, modals and `data-bs-` attributes work, and how to override its styles with my own to show my aesthetic/design.
 - I learned how to find a bootstrap feature in its docs (the modal event for the pop ups) and use it.
 - I learned jQuery and how to use the MixItUp plugin and why the script order matters in my code.
 - I learned how to utilize GSAP timelines instead of just `delay` numbers, `stagger`, easing, and ScrollTrigger and ScrollToPlugin.
