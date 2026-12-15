@@ -1,0 +1,720 @@
+@import url('vars.css');
+
+/* global?? */
+
+* {
+  box-sizing: border-box;
+}
+
+/* hero + background stuff */
+html,
+body {
+  margin: 0;
+  font-family: 'IM Fell DW Pica', Georgia, serif;
+  background-color: var(--c-bg);
+  background-image: url('../img/texture.jpg');
+  background-repeat: repeat;
+}
+
+/* sparkles scattered in the background */
+body {
+  position: relative;
+  z-index: 0;
+}
+
+.sparkle {
+  position: absolute;
+  z-index: -1;
+}
+
+.s2 {
+  top: 8%;
+  left: 2%;
+  width: 3rem;
+}
+
+.s3 {
+  top: 22%;
+  right: 0.5%;
+  width: 4rem;
+}
+
+.s4 {
+  top: 45%;
+  left: 0.5%;
+  width: 2.5rem;
+}
+
+.s5 {
+  top: 60%;
+  right: 3%;
+  width: 3.5rem;
+}
+
+.s6 {
+  top: 80%;
+  left: 3%;
+  width: 3rem;
+}
+
+.s7 {
+  top: 92%;
+  right: 1.5%;
+  width: 4.5rem;
+}
+
+/* sparkles around the filter buttons */
+.controls {
+  position: relative;
+}
+
+.t1 {
+  top: 0.1rem;
+  left: 12%;
+  width: 2rem;
+}
+
+.t2 {
+  bottom: -0.5rem;
+  left: 26%;
+  width: 2.5rem;
+}
+
+.t3 {
+  top: 0.3rem;
+  left: 41%;
+  width: 1.75rem;
+}
+
+.t4 {
+  bottom: -0.5rem;
+  left: 57%;
+  width: 2.25rem;
+}
+
+.t5 {
+  top: 0;
+  left: 72%;
+  width: 2rem;
+}
+
+.t6 {
+  bottom: -0.5rem;
+  left: 87%;
+  width: 2.5rem;
+}
+
+/* home page: keep sparkles below the hero image */
+.home .s2 {
+  top: 52%;
+}
+
+.home .s3 {
+  top: 58%;
+}
+
+.home .s4 {
+  top: 66%;
+}
+
+.home .s5 {
+  top: 74%;
+}
+
+.home .s6 {
+  top: 83%;
+}
+
+.home .s7 {
+  top: 92%;
+}
+
+/* default text */
+html {
+  font-size: 120%;
+}
+
+img {
+  width: 100%;
+  height: auto;
+}
+
+/* font */
+h1,
+h2 {
+  font-weight: normal;
+}
+
+/* NAV BAR */
+
+/* nav spacing stuff */
+nav {
+  position: relative;
+}
+
+/* doggy icon image */
+nav img {
+  position: absolute;
+  top: 50%;
+  left: 1.25rem;
+  width: 2rem;
+  transform: translateY(-50%);
+}
+
+/* nav navigation + flex */
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background-color: var(--c-bg);
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+nav a {
+  display: block;
+  padding: 1.25rem 3.5rem;
+  color: var(--c-text);
+  font-size: 1.25rem;
+  text-decoration: none;
+  transition: background-color 0.25s ease;
+}
+
+/* hover fade */
+
+nav a:hover {
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    var(--c-hover) 20%,
+    var(--c-hover) 80%,
+    transparent 100%
+  );
+}
+
+/* word growing */
+nav a span {
+  display: inline-block;
+  transition: all 0.25s ease;
+}
+
+nav a:hover span {
+  transform: scale(1.2);
+}
+
+/* jumbotron */
+
+.hero {
+  width: 100vw;
+  max-height: 100vh;
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 0;
+}
+
+/* title and tagline under the hero */
+.title {
+  margin: -2rem 0 0;
+  padding: 0.25rem 1.5rem 0;
+  text-align: center;
+  font-size: 5rem;
+  color: var(--c-text);
+}
+
+.statement {
+  margin: 0;
+  padding: 0.5rem 1.5rem 2rem;
+  text-align: center;
+  font-size: 2.5rem;
+  color: var(--c-text);
+}
+
+/* meet ozdog section */
+
+.intro {
+  max-width: 45rem;
+  margin: 0 1.5rem;
+  padding-bottom: 3rem;
+  color: var(--c-text);
+}
+
+.intro h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.75rem;
+}
+
+.intro p {
+  margin: 0;
+  line-height: 1.6;
+  color: var(--c-text-soft);
+}
+
+/* moving panel */
+
+@keyframes slide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* window borderss for drop shadows */
+.panel {
+  margin: 0 1.5rem 1.5rem;
+  padding-bottom: 1rem;
+  overflow: hidden;
+}
+
+.panel h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.75rem;
+  color: var(--c-text);
+}
+
+/* slides timing */
+.marquee {
+  display: flex;
+  width: 267%;
+  animation: slide 18s linear infinite;
+}
+
+/* line under the slides */
+.more {
+  margin: 0.75rem 0 0;
+  font-size: 1rem;
+  color: var(--c-text-soft);
+}
+
+.more a {
+  color: inherit;
+}
+
+/* moving panel pause */
+.marquee:hover {
+  animation-play-state: paused;
+}
+
+.slide {
+  flex: 0 0 12.5%;
+  padding: 0 0.5rem;
+  overflow: hidden;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.4));
+}
+
+.slide img {
+  display: block;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+/* pics gallery */
+
+.bento {
+  padding: 1rem 1.5rem;
+}
+
+/* mixitup hides what doesn't match the filter */
+.mix {
+  display: none;
+}
+
+.tile {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+
+.tile img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mask {
+  /* matching edges */
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+
+  /* centering */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  text-align: center;
+  background-color: var(--c-mask);
+  color: var(--c-text);
+  opacity: 0;
+  transition: all 0.5s ease;
+}
+
+.mask h2 {
+  margin: 0;
+}
+
+.mask p {
+  font-style: italic;
+}
+
+.tile:hover .mask {
+  opacity: 1;
+}
+
+/* works filter */
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem 1.5rem 1.5rem;
+}
+
+.controls button {
+  padding: 0.5rem 1.5rem;
+  border: 1px solid var(--c-text);
+  background-color: var(--c-bg);
+  color: var(--c-text);
+  font-family: inherit;
+  font-size: 1rem;
+  transition: background-color 0.25s ease;
+}
+
+.controls button:hover,
+.controls button.active {
+  background-color: var(--c-hover);
+}
+
+/* work pop-up */
+
+.modal-content {
+  background-color: var(--c-bg);
+  background-image: url('../img/texture.jpg');
+  color: var(--c-text);
+  border: 1px solid var(--c-text);
+  border-radius: 0;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.35);
+}
+
+.modal-header {
+  border-bottom: 1px solid var(--c-text-soft);
+}
+
+.modal-title {
+  font-size: 1.75rem;
+  font-weight: normal;
+}
+
+.modal-body img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 60vh;
+  margin: 0 auto;
+  border: 4px solid var(--c-text);
+}
+
+.modal-body p {
+  margin: 1rem 0 0;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--c-text-soft);
+}
+
+/* turns the black X light so it shows on the dark box */
+.btn-close {
+  filter: invert(1);
+}
+
+/* backdrop uses my colors */
+.modal-backdrop {
+  --bs-backdrop-bg: var(--c-bg);
+  --bs-backdrop-opacity: 0.85;
+}
+
+/* pop in with a little zoom instead of sliding down */
+.modal.fade .modal-dialog {
+  transform: scale(0.9);
+  transition: transform 0.3s ease;
+}
+
+.modal.show .modal-dialog {
+  transform: none;
+}
+
+/* abt page */
+
+.about {
+  /* sizing stuff */
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--c-text);
+}
+
+/* about photo hover doodles */
+.photo {
+  width: 20%;
+  position: relative;
+}
+
+.photo img {
+  display: block;
+  border: 4px solid var(--c-text);
+}
+
+.silly {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transition: all 0.5s ease;
+}
+
+.photo:hover .silly {
+  opacity: 1;
+}
+
+.about article {
+  width: 75%;
+}
+
+/* contact form */
+
+.contact {
+  max-width: 45rem;
+  margin: 0;
+}
+
+.field {
+  margin-bottom: 1rem;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid var(--c-text);
+  background-color: var(--c-text);
+  color: var(--c-bg);
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.field textarea {
+  height: 8rem;
+}
+
+.contact button {
+  padding: 0.5rem 1.5rem;
+  border: 1px solid var(--c-text);
+  background-color: var(--c-bg);
+  color: var(--c-text);
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.contact button:hover {
+  background-color: var(--c-hover);
+}
+
+/* works hub */
+
+.hub {
+  padding: 2rem 1.5rem;
+  text-align: center;
+  color: var(--c-text);
+}
+
+.hub h1 {
+  margin: 0 0 1.5rem;
+  font-size: 3rem;
+}
+
+.choices {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.choices a {
+  flex: 0 0 40%;
+  padding: 2rem 1rem;
+  border: 1px solid var(--c-text);
+  color: var(--c-text);
+  font-size: 1.5rem;
+  text-decoration: none;
+}
+
+.choices a:hover {
+  background-color: var(--c-hover);
+}
+
+/* footer */
+
+footer {
+  margin: 2rem 1.5rem 0;
+  padding: 1rem 0 2rem;
+  border-top: 1px solid var(--c-text);
+  color: var(--c-text);
+  text-align: left;
+}
+
+footer p {
+  margin: 0;
+  color: var(--c-text-soft);
+}
+
+footer .name {
+  font-size: 1.25rem;
+}
+
+footer .subtext {
+  margin-top: 0.6rem;
+  font-size: 0.95rem;
+  font-style: italic;
+}
+
+/* back to top button */
+
+.to-top {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  padding: 0.5rem 1.25rem;
+  border: 1px solid var(--c-text);
+  background-color: var(--c-bg);
+  color: var(--c-text);
+  text-decoration: none;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease,
+    background-color 0.25s ease;
+}
+
+.to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.to-top:hover {
+  background-color: var(--c-hover);
+}
+
+/* media queries and resizing */
+
+/* resizing fixes for pic titles*/
+@media screen and (max-width: 1200px) {
+  .mask {
+    padding: 0.5rem;
+  }
+
+  .mask h2 {
+    font-size: 1.1rem;
+  }
+
+  .mask p {
+    margin: 0.25rem 0 0;
+    font-size: 0.8rem;
+  }
+}
+
+/* iphone */
+@media screen and (width < 768px) {
+  nav img {
+    left: 0.5rem;
+    width: 1.75rem;
+  }
+
+  nav a {
+    padding: 1rem 1.25rem;
+    font-size: 1.1rem;
+  }
+
+  .title {
+    font-size: 3rem;
+  }
+
+  .statement {
+    font-size: 1.6rem;
+  }
+
+  /* smaller sparkles for phone */
+  .sparkle {
+    width: 2rem;
+  }
+
+  /* slides  */
+  .marquee {
+    width: 400%;
+  }
+
+  /* stacking for phone */
+  .bento {
+    padding: 0.75rem;
+  }
+
+  .about {
+    flex-direction: column;
+  }
+
+  .photo {
+    width: 50%;
+  }
+
+  .about article {
+    width: 100%;
+    margin-top: 1.5rem;
+  }
+
+  .choices a {
+    flex: 0 0 100%;
+  }
+}
+
+/* less motion thing */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* less motion thing for gsap */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .hero,
+  .title,
+  .statement,
+  nav a {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
